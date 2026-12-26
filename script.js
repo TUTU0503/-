@@ -617,16 +617,17 @@ function showLeavePlan() {
 
     const rows = options.map(({ vacation, comp, remaining }, i) => `
         <tr class="border-t border-gray-200 ${i === 0 ? 'bg-teal-50 font-semibold' : ''}">
+            <td class="py-2">${rotationDays} 天</td>
             <td class="py-2">${vacation} 天</td>
             <td class="py-2">${comp} 天</td>
-            <td class="py-2">${vacation + comp} 天</td>
+            <td class="py-2">${rotationDays + vacation + comp} 天</td>
             <td class="py-2 text-teal-700 font-bold">${remaining} 小時</td>
         </tr>`).join('');
     result.innerHTML = summary + `
         <p class="font-semibold text-gray-800 mb-2">共有 ${options.length} 種請法，任選一種（最上面的請假天數最少）：</p>
         <table class="w-full text-center text-gray-700">
             <thead><tr class="text-sm text-gray-500">
-                <th class="py-2">休假</th><th class="py-2">補休（外宿）</th><th class="py-2">共請</th><th class="py-2">剩餘時數</th>
+                <th class="py-2">輪休</th><th class="py-2">休假</th><th class="py-2">補休（外宿）</th><th class="py-2">共請</th><th class="py-2">剩餘時數</th>
             </tr></thead>
             <tbody>${rows}</tbody>
         </table>`;
